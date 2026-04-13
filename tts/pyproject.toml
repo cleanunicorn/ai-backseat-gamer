@@ -1,0 +1,21 @@
+[project]
+name = "ai-backseat-gamer-tts"
+version = "0.1.0"
+description = "FastAPI wrapper around vLLM-Omni running Qwen3-TTS VoiceDesign"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.30",
+    "soundfile>=0.12",
+    "numpy>=1.26",
+    "transformers>=4.45",
+]
+
+# vllm and vllm-omni are intentionally NOT listed here.
+# vllm-omni excludes vllm from its own dependencies (entrypoints overwrite issue),
+# and vllm must be installed with `--torch-backend=auto` to pick the right CUDA wheel,
+# which is a uv CLI flag that can't be expressed in pyproject.toml.
+#
+# After `uv sync`, install them manually into the same venv:
+#   uv pip install vllm==0.19.0 --torch-backend=auto
+#   uv pip install git+https://github.com/vllm-project/vllm-omni

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI Backseat Gamer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>AI Backseat Gamer</h1>
+    <div id="status" class="status idle">disconnected</div>
+  </header>
+
+  <main>
+    <section class="panel controls">
+      <div class="row">
+        <button id="pickBtn">Pick source</button>
+        <button id="startBtn" disabled>Start</button>
+        <button id="stopBtn" disabled>Stop</button>
+      </div>
+
+      <div class="row">
+        <label>Personality
+          <select id="personality"></select>
+        </label>
+        <label>Interval (s)
+          <input id="interval" type="number" min="2" max="60" step="1" value="8" />
+        </label>
+        <label>Mute audio
+          <input id="mute" type="checkbox" />
+        </label>
+      </div>
+
+      <div class="row">
+        <label class="grow">Game context (optional)
+          <input id="gameContext" type="text" placeholder="e.g. Elden Ring, Malenia fight" />
+        </label>
+      </div>
+    </section>
+
+    <section class="panel preview">
+      <video id="preview" autoplay muted playsinline></video>
+    </section>
+
+    <section class="panel feed">
+      <h2>Commentary</h2>
+      <ul id="log"></ul>
+    </section>
+  </main>
+
+  <audio id="player" hidden></audio>
+  <script src="app.js"></script>
+</body>
+</html>
